@@ -75,7 +75,7 @@ def get_file(name):
                                 'Copy it there, or set LVM_TUTORIAL_DATA or LVM_TUTORIAL_URL.')
     target = DATA_DIRS[-1] / filename
     target.parent.mkdir(parents=True, exist_ok=True)
-    partial = target.with_name(target.name + '.part')
+    partial = target.with_name(f'{target.name}.{os.getpid()}.part')      # two notebooks can download the same file
     print(f'Downloading {filename} ...')
     with urllib.request.urlopen(f'{DATA_URL.rstrip("/")}/{filename}', timeout=60) as source, open(partial, 'wb') as out:
         shutil.copyfileobj(source, out)
